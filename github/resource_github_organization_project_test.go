@@ -13,7 +13,7 @@ package github
 // )
 
 // func TestAccGithubOrganizationProject_basic(t *testing.T) {
-// 	t.Skip("Skipping test as the GitHub API no longer supports classic projects")
+// 	t.Skip("Skipping test as the GitHub REST API no longer supports classic projects")
 
 // 	t.Run("creates organization project", func(t *testing.T) {
 // 		var project github.Project
