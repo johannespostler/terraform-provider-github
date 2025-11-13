@@ -4,7 +4,6 @@ import (
 	"context"
 	"log"
 
-	"github.com/google/go-github/v83/github"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 )
@@ -134,6 +133,7 @@ func resourceGithubActionsRepositoryPermissionsCreateOrUpdate(d *schema.Resource
 	if v, ok := d.GetOk("sha_pinning_required"); ok {
 		repoActionPermissions.SHAPinningRequired = github.Ptr(v.(bool))
 	}
+
 
 	_, _, err := client.Repositories.UpdateActionsPermissions(ctx,
 		owner,
