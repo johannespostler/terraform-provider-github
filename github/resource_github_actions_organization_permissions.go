@@ -162,6 +162,7 @@ func resourceGithubActionsOrganizationPermissionsCreateOrUpdate(d *schema.Resour
 		actionsPermissions.SHAPinningRequired = github.Ptr(v.(bool))
 	}
 
+
 	_, _, err = client.Actions.UpdateActionsPermissions(ctx,
 		orgName,
 		actionsPermissions)
