@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
 func TestAccGithubOrganizationNetworkConfiguration(t *testing.T) {
@@ -45,10 +45,10 @@ func TestAccGithubOrganizationNetworkConfiguration(t *testing.T) {
 			),
 		)
 
-		testCase := func(t *testing.T, mode string) {
+		testCase := func(t *testing.T, mode testMode) {
 			resource.Test(t, resource.TestCase{
-				PreCheck:  func() { skipUnlessMode(t, mode) },
-				Providers: testAccProviders,
+				PreCheck:          func() { skipUnlessMode(t, mode) },
+				ProviderFactories: providerFactories,
 				Steps: []resource.TestStep{
 					{
 						Config: config,
@@ -130,10 +130,10 @@ func TestAccGithubOrganizationNetworkConfiguration(t *testing.T) {
 			),
 		}
 
-		testCase := func(t *testing.T, mode string) {
+		testCase := func(t *testing.T, mode testMode) {
 			resource.Test(t, resource.TestCase{
-				PreCheck:  func() { skipUnlessMode(t, mode) },
-				Providers: testAccProviders,
+				PreCheck:          func() { skipUnlessMode(t, mode) },
+				ProviderFactories: providerFactories,
 				Steps: []resource.TestStep{
 					{
 						Config: configs["before"],
@@ -187,10 +187,10 @@ func TestAccGithubOrganizationNetworkConfiguration(t *testing.T) {
 			),
 		)
 
-		testCase := func(t *testing.T, mode string) {
+		testCase := func(t *testing.T, mode testMode) {
 			resource.Test(t, resource.TestCase{
-				PreCheck:  func() { skipUnlessMode(t, mode) },
-				Providers: testAccProviders,
+				PreCheck:          func() { skipUnlessMode(t, mode) },
+				ProviderFactories: providerFactories,
 				Steps: []resource.TestStep{
 					{
 						Config: config,
