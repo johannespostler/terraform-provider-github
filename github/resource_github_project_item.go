@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/google/go-github/v77/github"
+	"github.com/google/go-github/v83/github"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
@@ -84,8 +84,8 @@ func resourceGithubProjectItemCreate(d *schema.ResourceData, meta interface{}) e
 	contentType := d.Get("content_type").(string)
 
 	options := &github.AddProjectItemOptions{
-		Type: contentType,
-		ID:   contentID,
+		Type: github.Ptr(github.ProjectV2ItemContentType(contentType)),
+		ID:   github.Ptr(contentID),
 	}
 
 	ctx := context.Background()
